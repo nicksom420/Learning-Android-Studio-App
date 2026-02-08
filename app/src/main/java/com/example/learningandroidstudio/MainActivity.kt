@@ -35,13 +35,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 
 
 
-
+// Creates the Activity
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Sets the content or whats in the activity. This is a small app so only one activity
         setContent {
             LearningAndroidStudioTheme {
+                // The nav controller is what controlls whats shown to the activity or screen
                 val navController = rememberNavController()
 
                     
@@ -59,6 +61,8 @@ class MainActivity : ComponentActivity() {
 }
 
 
+
+// The main screen which has the two option
 @Composable
 fun MainScreen(navController: NavController) {
     val activity = LocalActivity.current
@@ -80,6 +84,8 @@ fun MainScreen(navController: NavController) {
     }
 }
 
+
+// The second screen which shows a picture
 @Composable
 fun KirbyScreen(navController: NavController) {
     Box(modifier = Modifier.fillMaxSize()) {
@@ -102,6 +108,8 @@ fun KirbyScreen(navController: NavController) {
 
 
 
+
+// The picture
 @Composable
 fun KirbyImage() {
     Image(
@@ -113,6 +121,8 @@ fun KirbyImage() {
 }
 
 
+
+// The Button
 @Composable
 fun ButtonOutline(text: String, onClick: () -> Unit) {
     Button(onClick = { onClick() }) {
@@ -120,6 +130,8 @@ fun ButtonOutline(text: String, onClick: () -> Unit) {
     }
 }
 
+
+// The Text on Screen
 @Composable
 fun BigText() {
     Text("Do you want to see Kirby???", fontSize = 5.em)
